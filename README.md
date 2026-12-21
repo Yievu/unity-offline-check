@@ -137,7 +137,7 @@ The hooks auto-detect `./Assets` or `./unity/Assets`; pass `args: [--project, pa
 - `-q`, `--quiet`: Print only errors and each check's final PASS/FAIL line. Progress messages, section headers, and hints are left out. Every command takes it, `all` included, and so does each script in `scripts/`. It cannot be combined with `--verbose`.
 - `--assets-subdir`: Subdirectory under `--project` to scan for shaders (default: `Assets`).
 - `shaders --json`: Write one JSON object to stdout with `status` (`passed`, `failed`, or `skipped`), `compiler` (`dxc`, `fxc`, or `null`), `files` (sorted paths, relative to the project when possible), and `errors`. Each error has a `file`, `line`, `column`, and `message`. Unknown locations are `null`. Repeated diagnostics across stages and variants appear once. Exit codes stay the same (0 for success or a skip, 1 for shader errors, 2 for invalid input or a missing required compiler).
-- `meta --json`: Print paths in a JSON object. `missing` lists assets without metadata, `orphans` lists metadata without assets, and `fixed` lists the metadata files written by `--fix`. The command exits with status 1 if any issues remain.
+- `meta --json`: Print paths in a JSON object. `missing` lists assets without metadata, `orphans` lists metadata without assets, and `fixed` lists the metadata files written by `--fix`. When multiple files share a GUID, `duplicate_guids` maps each repeated GUID to its metadata paths. The command exits with status 1 if any issues remain.
 - `--namespace`: Prefix used when hashing deterministic `.meta` GUIDs (default: `unity-offline-check`).
 
 ---
